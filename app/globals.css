@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+/* ============================================================
+   STANDARD PROTOCOL SCIENCES — DESIGN TOKENS
+   Sourced from SPS Brand Document 001 / Rev. A / 2026
+   ============================================================ */
+
+:root {
+  /* Core palette (brand guide §11) */
+  --ink: #0e0e0c;        /* Matte Black — primary background */
+  --ink-soft: #141410;   /* raised surface */
+  --panel: #18180f;      /* card / panel fill */
+  --od: #4d4c31;         /* OD Green — primary brand color */
+  --od-bright: #9a9768;  /* lifted olive for accents on black */
+  --bone: #e7e6de;       /* Off-White — type on dark */
+
+  --bone-dim: rgb(231 230 222 / 0.55);
+  --bone-faint: rgb(231 230 222 / 0.32);
+  --line: rgb(231 230 222 / 0.12);
+  --line-strong: rgb(231 230 222 / 0.24);
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-panel: var(--panel);
+  --color-od: var(--od);
+  --color-od-bright: var(--od-bright);
+  --color-bone: var(--bone);
+  --color-bone-dim: var(--bone-dim);
+  --color-bone-faint: var(--bone-faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  --font-display: var(--font-display), "Arial Narrow", sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
+  --font-body: var(--font-body), system-ui, sans-serif;
+}
+
+* {
+  border-color: var(--line);
+}
+
+html {
+  background: var(--ink);
+}
+
+body {
+  background: var(--ink);
+  color: var(--bone);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  /* Faint tactical grid over matte black */
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px, 64px 64px;
+  background-position: -1px -1px, -1px -1px;
+}
+
+::selection {
+  background: var(--od-bright);
+  color: var(--ink);
+}
+
+/* ---------- Typographic primitives ---------- */
+.font-display {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 0.9;
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.32em;
+  font-size: 0.7rem;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Tactical detailing ---------- */
+
+/* corner crosshair ticks on framed blocks */
+.frame {
+  position: relative;
+  border: 1px solid var(--line-strong);
+}
+.frame::before,
+.frame::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--od-bright);
+  border-style: solid;
+  pointer-events: none;
+}
+.frame::before {
+  top: -1px;
+  left: -1px;
+  border-width: 1px 0 0 1px;
+}
+.frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 1px 1px 0;
+}
+
+/* classification stamp */
+.stamp {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.26em;
+  font-size: 0.62rem;
+  font-weight: 500;
+  color: var(--od-bright);
+  border: 1px solid var(--od);
+  padding: 0.3rem 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+/* scrolling ticker */
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.ticker-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: ticker 38s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; }
+}
+
+/* primary action button — sharp, mono, mil-spec */
+.btn {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.95rem 1.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border: 1px solid transparent;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  cursor: pointer;
+}
+.btn-solid {
+  background: var(--od);
+  color: var(--bone);
+}
+.btn-solid:hover {
+  background: var(--od-bright);
+  color: var(--ink);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--bone);
+  border-color: var(--line-strong);
+}
+.btn-outline:hover {
+  border-color: var(--od-bright);
+  color: var(--od-bright);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.link-underline {
+  position: relative;
+}
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0;
+  height: 1px;
+  background: var(--od-bright);
+  transition: width 0.2s ease;
+}
+.link-underline:hover::after {
+  width: 100%;
+}
