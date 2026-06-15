@@ -1,5 +1,4 @@
 import localFont from "next/font/local";
-import { Barlow } from "next/font/google";
 
 // United Sans Condensed Bold — display / headlines (all-caps only per brand guide)
 export const unitedSans = localFont({
@@ -20,10 +19,15 @@ export const protoMono = localFont({
 });
 
 // DIN is specified for body copy but not supplied in the brand packet.
-// Barlow is a close, freely-licensed grotesque substitute. Swap when DIN is provided.
-export const body = Barlow({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+// Barlow is a close, freely-licensed grotesque substitute, self-hosted (no runtime
+// Google Fonts fetch — keeps builds hermetic). Swap when DIN is provided.
+export const body = localFont({
+  src: [
+    { path: "./fonts/Barlow-Light.ttf", weight: "300", style: "normal" },
+    { path: "./fonts/Barlow-Regular.ttf", weight: "400", style: "normal" },
+    { path: "./fonts/Barlow-Medium.ttf", weight: "500", style: "normal" },
+    { path: "./fonts/Barlow-SemiBold.ttf", weight: "600", style: "normal" },
+  ],
   variable: "--font-body",
   display: "swap",
 });

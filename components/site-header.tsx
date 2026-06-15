@@ -20,14 +20,14 @@ export function SiteHeader() {
       <Ticker />
       <div className="border-b border-line bg-ink/85">
         <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between px-5 md:px-8">
-          {/* Wordmark */}
+          {/* Initials mark */}
           <Link href="/" className="flex items-center gap-3" aria-label="Standard Protocol Sciences — home">
             <Image
-              src="/logos/SPS-Wordmark-Logo-white.svg"
+              src="/logos/SPS-Initials-Logo-offwhite.svg"
               alt="Standard Protocol Sciences"
-              width={120}
-              height={69}
-              className="h-9 w-auto"
+              width={56}
+              height={45}
+              className="h-10 w-auto"
               priority
             />
           </Link>

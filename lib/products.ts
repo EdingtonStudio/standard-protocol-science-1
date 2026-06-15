@@ -21,6 +21,7 @@ export type Product = {
   tagline: string;
   summary: string;
   image: string;
+  imageFit: "contain" | "cover"; // contain for cut-out products, cover for scenes
   gallery: string[];
   defaultVariantId: string;
   variants: Variant[];
@@ -38,7 +39,8 @@ export const products: Product[] = [
     tagline: "What discipline looks like in a vial.",
     summary:
       "A pentadecapeptide reference compound, lyophilized and sealed under protocol. Formulated to exacting research standards — no guesswork, no variance.",
-    image: "/products/bpc-157.png",
+    image: "/products/protocol-157-duo.png",
+    imageFit: "contain",
     gallery: ["/products/bpc-157.png", "/products/bpc-157-alt.png"],
     defaultVariantId: "bpc-10",
     variants: [
@@ -72,6 +74,7 @@ export const products: Product[] = [
     summary:
       "A synthetic fragment reference compound, sealed and batch-verified under protocol. The compound is the protocol.",
     image: "/products/lineup.png",
+    imageFit: "cover",
     gallery: ["/products/lineup.png"],
     defaultVariantId: "tb-10",
     variants: [

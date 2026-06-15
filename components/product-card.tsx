@@ -29,7 +29,9 @@ export function ProductCard({ product }: { product: Product }) {
           alt={`${product.compound} packaging`}
           fill
           sizes="(max-width: 768px) 100vw, 33vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          className={`transition-transform duration-500 group-hover:scale-[1.03] ${
+            product.imageFit === "contain" ? "object-contain p-8" : "object-cover"
+          }`}
         />
         <span className="stamp absolute left-3 top-3 bg-ink/70">
           RESEARCH USE ONLY

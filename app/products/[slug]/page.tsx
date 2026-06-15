@@ -64,7 +64,7 @@ export default async function ProductPage({
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
+                className={product.imageFit === "contain" ? "object-contain p-8" : "object-cover"}
               />
               <span className="stamp absolute left-3 top-3 bg-ink/70">
                 RESEARCH USE ONLY
@@ -83,7 +83,7 @@ export default async function ProductPage({
                     alt={`${product.compound} view ${i + 1}`}
                     fill
                     sizes="120px"
-                    className="object-cover"
+                    className={product.imageFit === "contain" ? "object-contain p-2" : "object-cover"}
                   />
                 </div>
               ))}

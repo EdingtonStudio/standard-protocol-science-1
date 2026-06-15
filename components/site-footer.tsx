@@ -35,11 +35,11 @@ export function SiteFooter() {
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <Image
-              src="/logos/SPS-Stacked-Logo-white.svg"
+              src="/logos/SPS-Stacked-Logo-offwhite.svg"
               alt="Standard Protocol Sciences"
-              width={120}
-              height={94}
-              className="h-16 w-auto"
+              width={240}
+              height={188}
+              className="h-32 w-auto"
             />
             <p className="mono mt-6 max-w-xs text-[0.74rem] leading-relaxed text-bone-faint">
               Research-grade peptide compounds. Built around compliance,
