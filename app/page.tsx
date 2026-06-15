@@ -66,8 +66,8 @@ export default function Home() {
             <div className="frame bg-panel/30 p-3">
               <div className="relative aspect-[4/5] overflow-hidden">
                 <Image
-                  src="/products/protocol-157-duo.png"
-                  alt="SPS Protocol 157 packaging — short and tall"
+                  src="/products/bpc-157-alt.png"
+                  alt="SPS Protocol 157 packaging"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 45vw"
