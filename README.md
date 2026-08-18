@@ -51,9 +51,13 @@ and paste into Gmail, Apple Mail or Outlook. Output is nested tables with inline
 `<style>` block, flexbox or grid, since mail clients strip all three.
 
 - **Logo**: `public/email/sps-stacked-od.png` (OD Green stacked mark, 3x source shown at 122px),
-  rendered from `public/logos/SPS-Stacked-Logo-od.svg`. It must be fetched over a public URL —
-  the builder defaults to `https://standardprotocolsciences.com/email/sps-stacked-od.png`, so
-  update that field if the site lives on another domain.
+  rendered from `public/logos/SPS-Stacked-Logo-od.svg`. Mail clients fetch it over the internet,
+  so it needs a public URL. The builder defaults to
+  `https://standardprotocolsciences.com/email/sps-stacked-od.png` — **that domain does not point
+  at this deployment yet**, so the logo reads as broken until it does. The field carries a live
+  reachability readout, and *Logo source → Embed* inlines the PNG as a data URI (fine for Apple
+  Mail and Outlook desktop, unreliable in Gmail). Gmail users can also just re-insert the image
+  with Gmail's own *Insert image → Upload*, which hosts it on Google's servers.
 - **Type**: Big Shoulders SemiBold (name) + Roboto Mono 400/700 (everything else), both Google
   Fonts. Gmail and Outlook strip web fonts from mail, so the signature carries a condensed
   fallback chain (Impact / Arial Narrow, Courier New) that holds the same layout.
