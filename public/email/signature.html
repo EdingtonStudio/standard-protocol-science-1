@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPS — Email Signature Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@600&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0e0e0c; --panel:#18180f; --od:#4d4c31; --od-bright:#9a9768;
+    --bone:#e7e6de; --line:rgba(231,230,222,.14);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--ink); color:var(--bone);
+    font-family:"Roboto Mono",ui-monospace,monospace; font-size:13px; line-height:1.5;
+  }
+  .wrap{max-width:1060px; margin:0 auto; padding:40px 24px 80px}
+  header{border-bottom:1px solid var(--line); padding-bottom:20px; margin-bottom:28px}
+  h1{
+    font-family:"Big Shoulders","Big Shoulders Display",Impact,"Arial Narrow",sans-serif;
+    font-weight:600; font-size:38px; letter-spacing:.5px; margin:0; color:var(--bone);
+  }
+  .kicker{font-size:11px; letter-spacing:3px; color:var(--od-bright); text-transform:uppercase; margin:0 0 6px}
+  .sub{color:rgba(231,230,222,.55); margin:8px 0 0; font-size:12px}
+  .cols{display:grid; grid-template-columns:340px 1fr; gap:32px; align-items:start}
+  .cols > *{min-width:0}
+  @media (max-width:880px){.cols{grid-template-columns:1fr}}
+  fieldset{border:1px solid var(--line); background:var(--panel); padding:18px; margin:0 0 18px}
+  legend{font-size:10px; letter-spacing:3px; color:var(--od-bright); text-transform:uppercase; padding:0 8px}
+  label{display:block; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:rgba(231,230,222,.55); margin:14px 0 5px}
+  label:first-of-type{margin-top:0}
+  input[type=text],input[type=url],select{
+    width:100%; background:#0e0e0c; border:1px solid var(--line); color:var(--bone);
+    font:inherit; font-size:12px; padding:9px 10px; border-radius:0;
+  }
+  input:focus,select:focus{outline:1px solid var(--od-bright); border-color:var(--od-bright)}
+  .hint{font-size:11px; color:rgba(231,230,222,.4); margin-top:6px; line-height:1.5}
+  .btns{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px}
+  button{
+    font:inherit; font-size:11px; letter-spacing:2px; text-transform:uppercase;
+    background:var(--od); color:var(--bone); border:1px solid var(--od);
+    padding:11px 16px; cursor:pointer;
+  }
+  button:hover{background:var(--od-bright); border-color:var(--od-bright); color:var(--ink)}
+  button.ghost{background:transparent; color:var(--bone); border-color:var(--line)}
+  button.ghost:hover{background:transparent; border-color:var(--od-bright); color:var(--od-bright)}
+  .stage{border:1px solid var(--line); background:#2a2a26; padding:24px}
+  .stage.light{background:#8f8f88}
+  .stage.dark{background:#0e0e0c}
+  .stagebar{display:flex; gap:14px; align-items:center; margin-bottom:10px; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:rgba(231,230,222,.45)}
+  .stagebar a{color:var(--od-bright)}
+  iframe{width:100%; border:0; display:block; background:transparent}
+  pre{
+    white-space:pre-wrap; word-break:break-all;
+    background:var(--panel); border:1px solid var(--line); color:rgba(231,230,222,.7);
+    padding:16px; overflow:auto; max-height:340px; font-size:11px; line-height:1.6; margin:0;
+  }
+  details{margin-top:18px; border:1px solid var(--line); background:var(--panel); padding:14px 18px}
+  summary{cursor:pointer; font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--od-bright)}
+  details h3{font-size:12px; letter-spacing:1px; margin:18px 0 6px; color:var(--bone); text-transform:uppercase}
+  details p,details li{font-size:12px; color:rgba(231,230,222,.6); line-height:1.7}
+  details ol{padding-left:18px; margin:4px 0}
+  code{background:#0e0e0c; padding:1px 5px; color:var(--od-bright)}
+  .toast{
+    position:fixed; left:50%; bottom:28px; transform:translateX(-50%) translateY(20px);
+    background:var(--od-bright); color:var(--ink); padding:11px 20px; font-size:11px;
+    letter-spacing:2px; text-transform:uppercase; opacity:0; pointer-events:none; transition:.18s;
+  }
+  .toast.on{opacity:1; transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="kicker">Standard Protocol Sciences</p>
+    <h1>EMAIL SIGNATURE</h1>
+    <p class="sub">Edit the fields, copy the signature, paste it into your mail client. Nothing is saved or sent — this page runs entirely in your browser.</p>
+  </header>
+
+  <div class="cols">
+    <div>
+      <form id="f" autocomplete="off" onsubmit="return false">
+        <fieldset>
+          <legend>Identity</legend>
+          <label for="name">Name</label>
+          <input type="text" id="name" value="Ryan Beckman">
+          <label for="role">Role</label>
+          <input type="text" id="role" value="Founder &bull; CEO">
+          <label for="tagline">Tagline</label>
+          <input type="text" id="tagline" value="Built to Standard">
+          <label for="email">Email</label>
+          <input type="text" id="email" value="ryan@standardprotocolsciences.com">
+          <label for="phone">Phone</label>
+          <input type="text" id="phone" value="602.616.7318">
+          <div class="hint">Leave any field empty to drop that line from the signature.</div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Assets</legend>
+          <label for="logo">Logo URL (must be publicly reachable)</label>
+          <input type="url" id="logo" value="https://standardprotocolsciences.com/email/sps-stacked-od.png">
+          <label for="site">Logo link target (optional)</label>
+          <input type="url" id="site" value="https://standardprotocolsciences.com">
+          <label for="bg">Background</label>
+          <select id="bg">
+            <option value="#e7e6de" selected>Off-White panel (#E7E6DE)</option>
+            <option value="">Transparent (inherits mail client)</option>
+          </select>
+          <div class="hint">The logo has to live on a public URL — mail clients cannot read files off your machine. This repo ships it at <code>/email/sps-stacked-od.png</code>.</div>
+        </fieldset>
+      </form>
+
+      <div class="btns">
+        <button type="button" id="copyRich">Copy signature</button>
+        <button type="button" class="ghost" id="copyHtml">Copy HTML</button>
+        <button type="button" class="ghost" id="download">Download .html</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="stagebar">
+        <span>Preview</span>
+        <span>&mdash;</span>
+        <span id="dims"></span>
+      </div>
+      <div class="stage" id="stage"><iframe id="pv" title="Signature preview"></iframe></div>
+
+      <div class="stagebar" style="margin-top:26px"><span>Generated HTML</span></div>
+      <pre id="src"></pre>
+
+      <details>
+        <summary>Install &amp; font notes</summary>
+
+        <h3>Gmail (web)</h3>
+        <ol>
+          <li>Click <strong>Copy signature</strong> above.</li>
+          <li>Gmail &rarr; Settings (gear) &rarr; <em>See all settings</em> &rarr; <em>Signature</em>.</li>
+          <li>Create a signature, click into the box, paste with <code>Cmd/Ctrl + V</code>.</li>
+          <li>Set it as the default for new mail and replies, then <em>Save Changes</em>.</li>
+        </ol>
+
+        <h3>Apple Mail</h3>
+        <ol>
+          <li>Mail &rarr; Settings &rarr; Signatures &rarr; <strong>+</strong>, and uncheck <em>Always match my default message font</em>.</li>
+          <li>Paste with <code>Cmd + V</code>.</li>
+        </ol>
+
+        <h3>Outlook</h3>
+        <ol>
+          <li>Outlook on the web handles a straight paste into Settings &rarr; Mail &rarr; Compose and reply.</li>
+          <li>Outlook for Windows renders mail through Word, so paste there too rather than importing the file &mdash; and expect slightly looser letter-spacing.</li>
+        </ol>
+
+        <h3>Fonts</h3>
+        <p>The signature asks for <strong>Big Shoulders SemiBold</strong> (name) and <strong>Roboto Mono</strong> regular/bold (everything else). Gmail and Outlook strip web fonts from mail, so the signature carries a fallback chain that keeps the same proportions: Impact / Arial Narrow behind Big Shoulders, Courier New behind Roboto Mono. Apple Mail and other clients that keep <code>@font-face</code> will pull the real faces from Google Fonts. The layout does not shift either way &mdash; only the letterforms do.</p>
+
+        <h3>Why tables and inline styles</h3>
+        <p>Mail clients strip <code>&lt;style&gt;</code> blocks, flexbox and grid. Everything here is nested tables with inline styles and explicit pixel widths, which is what survives that.</p>
+      </details>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Copied</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var OD = "#4d4c31";        // OD Green — brand primary
+  var RULE = "#5c6670";      // slate rule / divider
+  var MUTED = "#6a6952";     // muted olive for the role line
+  var LOGO_W = 122;          // display width; the PNG is a 3x source
+  var LOGO_H = 143;
+
+  var MONO = "'Roboto Mono','Roboto Mono for Powerline',Consolas,'Courier New',Courier,monospace";
+  var DISPLAY = "'Big Shoulders','Big Shoulders Display',Oswald,Impact,'Haettenschweiler','Arial Narrow',sans-serif";
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  // A 1px rule drawn as a table cell — <hr> is unreliable across clients.
+  function rule() {
+    return '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" ' +
+      'style="border-collapse:collapse;margin:0;padding:0;"><tr>' +
+      '<td height="1" style="height:1px;line-height:1px;font-size:0;mso-line-height-rule:exactly;' +
+      'background-color:' + RULE + ';padding:0;">&nbsp;</td></tr></table>';
+  }
+
+  function spacer(h) {
+    return '<div style="height:' + h + 'px;line-height:' + h + 'px;font-size:0;">&nbsp;</div>';
+  }
+
+  function build(v) {
+    var rows = [];
+
+    rows.push(
+      '<div style="font-family:' + DISPLAY + ';font-weight:600;font-size:38px;line-height:40px;' +
+      'letter-spacing:.5px;color:' + OD + ';text-transform:uppercase;white-space:nowrap;' +
+      'mso-line-height-rule:exactly;">' +
+      esc(v.name) + '</div>'
+    );
+
+    if (v.role) {
+      rows.push(spacer(7));
+      rows.push(
+        '<div style="font-family:' + MONO + ';font-weight:400;font-size:12px;line-height:16px;' +
+        'letter-spacing:2.5px;color:' + MUTED + ';text-transform:uppercase;">' +
+        esc(v.role) + '</div>'
+      );
+    }
+
+    if (v.tagline) {
+      rows.push(spacer(14));
+      rows.push(rule());
+      rows.push(
+        '<div style="font-family:' + MONO + ';font-weight:700;font-size:13px;line-height:16px;' +
+        'letter-spacing:3px;color:' + OD + ';text-transform:uppercase;padding:11px 0;">' +
+        esc(v.tagline) + '</div>'
+      );
+      rows.push(rule());
+    }
+
+    var links = [];
+    if (v.email) {
+      links.push(
+        '<a href="mailto:' + esc(v.email) + '" style="font-family:' + MONO + ';font-weight:400;' +
+        'font-size:12px;line-height:20px;letter-spacing:1px;color:' + OD + ';text-transform:uppercase;' +
+        'text-decoration:underline;">' + esc(v.email) + '</a>'
+      );
+    }
+    if (v.phone) {
+      links.push(
+        '<a href="tel:' + esc(v.phone.replace(/[^\d+]/g, "")) + '" style="font-family:' + MONO + ';' +
+        'font-weight:400;font-size:12px;line-height:20px;letter-spacing:1px;color:' + OD + ';' +
+        'text-decoration:underline;">' + esc(v.phone) + '</a>'
+      );
+    }
+    if (links.length) {
+      rows.push(spacer(12));
+      rows.push('<div>' + links.join('</div><div>') + '</div>');
+    }
+
+    var logo =
+      '<img src="' + esc(v.logo) + '" width="' + LOGO_W + '" height="' + LOGO_H + '" ' +
+      'alt="Standard Protocol Sciences" style="display:block;width:' + LOGO_W + 'px;height:' +
+      LOGO_H + 'px;border:0;outline:none;text-decoration:none;">';
+    if (v.site) {
+      logo = '<a href="' + esc(v.site) + '" style="text-decoration:none;border:0;">' + logo + '</a>';
+    }
+
+    var bgAttr = v.bg ? ' bgcolor="' + v.bg + '"' : '';
+    var bgCss = v.bg ? 'background-color:' + v.bg + ';' : '';
+
+    return '' +
+'<table role="presentation" cellpadding="0" cellspacing="0" border="0"' + bgAttr +
+  ' style="border-collapse:collapse;' + bgCss + 'width:518px;max-width:518px;">' +
+  '<tr>' +
+    '<td style="padding:22px 26px;">' +
+      '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">' +
+        '<tr>' +
+          '<td width="' + LOGO_W + '" valign="middle" style="width:' + LOGO_W + 'px;padding:0 22px 0 0;vertical-align:middle;">' +
+            logo +
+          '</td>' +
+          // border-left draws the divider: it spans the full row height on its own,
+          // where a fixed-height spacer div would drift as the text column grows.
+          '<td valign="middle" style="padding:0 0 0 22px;vertical-align:middle;' +
+            'border-left:1px solid ' + RULE + ';">' +
+            rows.join('') +
+          '</td>' +
+        '</tr>' +
+      '</table>' +
+    '</td>' +
+  '</tr>' +
+'</table>';
+  }
+
+  // Standalone document — used for the preview iframe and the .html download.
+  function wrap(sig) {
+    return '<!doctype html><html><head><meta charset="utf-8">' +
+      '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
+      '<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@600&amp;' +
+      'family=Roboto+Mono:wght@400;700&amp;display=swap" rel="stylesheet">' +
+      '<style>body{margin:0;padding:0;background:transparent;}</style>' +
+      '</head><body>' + sig + '</body></html>';
+  }
+
+  var ids = ["name", "role", "tagline", "email", "phone", "logo", "site", "bg"];
+  var el = {};
+  ids.forEach(function (id) { el[id] = document.getElementById(id); });
+
+  var pv = document.getElementById("pv");
+  var src = document.getElementById("src");
+  var stage = document.getElementById("stage");
+  var dims = document.getElementById("dims");
+  var current = "";
+  var pvUrl = "";
+
+  function values() {
+    var v = {};
+    ids.forEach(function (id) { v[id] = el[id].value.trim(); });
+    return v;
+  }
+
+  function render() {
+    var v = values();
+    current = build(v);
+    src.textContent = current;
+    stage.className = "stage" + (v.bg ? "" : " dark");
+    // Blob URL rather than srcdoc: a real document URL keeps web fonts and
+    // relative asset resolution behaving the same way they will in a mail client.
+    if (pvUrl) { URL.revokeObjectURL(pvUrl); }
+    pvUrl = URL.createObjectURL(new Blob([wrap(current)], { type: "text/html" }));
+    pv.src = pvUrl;
+    dims.textContent = "518 × " + (LOGO_H + 44) + " px";
+  }
+
+  ids.forEach(function (id) {
+    el[id].addEventListener("input", render);
+    el[id].addEventListener("change", render);
+  });
+
+  var toast = document.getElementById("toast");
+  var toastTimer;
+  function say(msg) {
+    toast.textContent = msg;
+    toast.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove("on"); }, 1600);
+  }
+
+  // Rich copy: put text/html on the clipboard so mail clients paste it as a
+  // rendered signature rather than as markup.
+  document.getElementById("copyRich").addEventListener("click", function () {
+    var plain = values().name + "\n" + values().role + "\n" + values().email + "\n" + values().phone;
+    if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+      navigator.clipboard.write([new ClipboardItem({
+        "text/html": new Blob([current], { type: "text/html" }),
+        "text/plain": new Blob([plain], { type: "text/plain" })
+      })]).then(function () { say("Signature copied"); }, legacyCopy);
+    } else {
+      legacyCopy();
+    }
+  });
+
+  function legacyCopy() {
+    var host = document.createElement("div");
+    host.setAttribute("style", "position:fixed;left:-9999px;top:0;");
+    host.innerHTML = current;
+    document.body.appendChild(host);
+    var range = document.createRange();
+    range.selectNodeContents(host);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    var ok = document.execCommand("copy");
+    sel.removeAllRanges();
+    document.body.removeChild(host);
+    say(ok ? "Signature copied" : "Copy failed — select the HTML manually");
+  }
+
+  document.getElementById("copyHtml").addEventListener("click", function () {
+    navigator.clipboard.writeText(current).then(
+      function () { say("HTML copied"); },
+      function () { say("Copy failed"); }
+    );
+  });
+
+  document.getElementById("download").addEventListener("click", function () {
+    var blob = new Blob([wrap(current)], { type: "text/html" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "sps-signature.html";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    say("Downloaded");
+  });
+
+  pv.addEventListener("load", function () {
+    try {
+      var d = pv.contentDocument;
+      pv.style.height = Math.max(d.documentElement.scrollHeight, LOGO_H + 44) + "px";
+    } catch (e) { pv.style.height = (LOGO_H + 60) + "px"; }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

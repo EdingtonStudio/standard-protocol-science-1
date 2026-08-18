@@ -44,6 +44,20 @@ components/             header, footer, ticker, product-card, add-to-cart, accor
 lib/products.ts         catalog data + helpers
 ```
 
+## Email signature
+Self-contained builder at `public/email/signature.html` → served at **`/email/signature.html`**
+(also opens straight off disk). Edit name / role / tagline / email / phone, then *Copy signature*
+and paste into Gmail, Apple Mail or Outlook. Output is nested tables with inline styles — no
+`<style>` block, flexbox or grid, since mail clients strip all three.
+
+- **Logo**: `public/email/sps-stacked-od.png` (OD Green stacked mark, 3x source shown at 122px),
+  rendered from `public/logos/SPS-Stacked-Logo-od.svg`. It must be fetched over a public URL —
+  the builder defaults to `https://standardprotocolsciences.com/email/sps-stacked-od.png`, so
+  update that field if the site lives on another domain.
+- **Type**: Big Shoulders SemiBold (name) + Roboto Mono 400/700 (everything else), both Google
+  Fonts. Gmail and Outlook strip web fonts from mail, so the signature carries a condensed
+  fallback chain (Impact / Arial Narrow, Courier New) that holds the same layout.
+
 ## Cart
 `Add to cart` is a local UI affordance (variant + quantity, confirmation state). No
 backend/checkout yet — wire to Shopify/Stripe when ready.
