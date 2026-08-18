@@ -50,9 +50,11 @@
   button:hover{background:var(--od-bright); border-color:var(--od-bright); color:var(--ink)}
   button.ghost{background:transparent; color:var(--bone); border-color:var(--line)}
   button.ghost:hover{background:transparent; border-color:var(--od-bright); color:var(--od-bright)}
-  .stage{border:1px solid var(--line); background:#2a2a26; padding:24px}
-  .stage.light{background:#8f8f88}
-  .stage.dark{background:#0e0e0c}
+  .stage{border:1px solid var(--line); background:#ffffff; padding:24px}
+  .swatches{display:flex; gap:6px; margin-left:auto}
+  .sw{width:18px; height:18px; padding:0; border:1px solid var(--line-strong, rgba(231,230,222,.3)); cursor:pointer}
+  .sw:hover{border-color:var(--od-bright)}
+  .sw[aria-pressed="true"]{outline:2px solid var(--od-bright); outline-offset:2px}
   .stagebar{display:flex; gap:14px; align-items:center; margin-bottom:10px; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:rgba(231,230,222,.45)}
   .stagebar a{color:var(--od-bright)}
   iframe{width:100%; border:0; display:block; background:transparent}
@@ -116,8 +118,8 @@
           <input type="url" id="site" value="https://standardprotocolsciences.com">
           <label for="bg">Background</label>
           <select id="bg">
-            <option value="#e7e6de" selected>Off-White panel (#E7E6DE)</option>
-            <option value="">Transparent (inherits mail client)</option>
+            <option value="" selected>Transparent (inherits mail client)</option>
+            <option value="#e7e6de">Off-White panel (#E7E6DE)</option>
           </select>
           <div class="hint">Mail clients fetch the logo over the internet — they cannot read a file off your machine, so a <code>file:///</code> path or a domain that isn't serving the file yet shows as a broken image. See <em>Where to host the logo</em> below.</div>
         </fieldset>
@@ -135,6 +137,11 @@
         <span>Preview</span>
         <span>&mdash;</span>
         <span id="dims"></span>
+        <span class="swatches" role="group" aria-label="Preview backdrop">
+          <button type="button" class="sw" data-bg="#ffffff" style="background:#ffffff" aria-label="On white" title="On white"></button>
+          <button type="button" class="sw" data-bg="#e7e6de" style="background:#e7e6de" aria-label="On off-white" title="On off-white"></button>
+          <button type="button" class="sw" data-bg="#0e0e0c" style="background:#0e0e0c" aria-label="On dark" title="On dark (client dark mode)"></button>
+        </span>
       </div>
       <div class="stage" id="stage"><iframe id="pv" title="Signature preview"></iframe></div>
 
@@ -177,6 +184,10 @@
 
         <h3>Fonts</h3>
         <p>The signature asks for <strong>Big Shoulders SemiBold</strong> (name) and <strong>Roboto Mono</strong> regular/bold (everything else). Gmail and Outlook strip web fonts from mail, so the signature carries a fallback chain that keeps the same proportions: Impact / Arial Narrow behind Big Shoulders, Courier New behind Roboto Mono. Apple Mail and other clients that keep <code>@font-face</code> will pull the real faces from Google Fonts. The layout does not shift either way &mdash; only the letterforms do.</p>
+
+        <h3>Background</h3>
+        <p>The signature ships <strong>transparent</strong>, so it picks up whatever ground the mail client paints &mdash; white in most inboxes. Use the swatches above the preview to check it on white, off-white and dark.</p>
+        <p>On a dark ground the OD Green sits at roughly 2:1 contrast against near-black: readable, but muddy. Mail clients strip <code>&lt;style&gt;</code> blocks from signatures, so a <code>prefers-color-scheme</code> rule cannot fix this the way it would on a web page. If dark-mode readers matter, switch <em>Background</em> back to the Off-White panel &mdash; the panel travels with the signature and keeps the green on the ground it was drawn for.</p>
 
         <h3>Embed mode</h3>
         <p>Switching <em>Logo source</em> to <em>Embed</em> inlines the PNG into the HTML as a data URI, so it needs no hosting at all. Apple Mail and Outlook for Windows render it; Gmail does not reliably, and some filters treat inlined images as attachments. Useful for previewing and for Apple Mail, but for Gmail use a hosted URL or route 1 above.</p>
@@ -328,6 +339,18 @@
   var pv = document.getElementById("pv");
   var src = document.getElementById("src");
   var stage = document.getElementById("stage");
+  var swatches = [].slice.call(document.querySelectorAll(".sw"));
+
+  function setBackdrop(color) {
+    stage.style.background = color;
+    swatches.forEach(function (b) {
+      b.setAttribute("aria-pressed", b.dataset.bg === color ? "true" : "false");
+    });
+  }
+  swatches.forEach(function (b) {
+    b.addEventListener("click", function () { setBackdrop(b.dataset.bg); });
+  });
+  setBackdrop("#ffffff");
   var dims = document.getElementById("dims");
   var current = "";
   var pvUrl = "";
@@ -380,7 +403,6 @@
     el.logo.disabled = v.mode === "embed";
     current = build(v);
     src.textContent = current;
-    stage.className = "stage" + (v.bg ? "" : " dark");
     // Blob URL rather than srcdoc: a real document URL keeps web fonts and
     // relative asset resolution behaving the same way they will in a mail client.
     if (pvUrl) { URL.revokeObjectURL(pvUrl); }

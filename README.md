@@ -50,6 +50,11 @@ Self-contained builder at `public/email/signature.html` → served at **`/email/
 and paste into Gmail, Apple Mail or Outlook. Output is nested tables with inline styles — no
 `<style>` block, flexbox or grid, since mail clients strip all three.
 
+- **Background**: transparent by default, so it inherits the client's ground. Swatches above the
+  preview check it against white / off-white / dark. OD Green on near-black lands around 2:1
+  contrast, and no `prefers-color-scheme` rule can help (clients strip `<style>`), so the
+  Off-White panel option is there for anyone who wants the ground to travel with the signature.
+
 - **Logo**: `public/email/sps-stacked-od.png` (OD Green stacked mark, 3x source shown at 122px),
   rendered from `public/logos/SPS-Stacked-Logo-od.svg`. Mail clients fetch it over the internet,
   so it needs a public URL. The builder defaults to
